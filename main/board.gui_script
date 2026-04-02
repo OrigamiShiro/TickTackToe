@@ -1,0 +1,63 @@
+local checker = require "main.checker"
+local game_state = require "main.game_state"
+local scoring = require "main.scoring"
+local anim = require "main.board_anim"
+
+local state = game_state.new()
+
+local function on_game_end(self, result)
+	state.game_over = true
+	local result_text = result == "draw" and "Draw!" or (result .. " Wins!")
+	local stars = scoring.star_count(game_state.winner_moves(state, result))
+
+	timer.delay(0.5, false, function()
+		anim.collapse(function()
+			anim.show_result(result_text, stars)
+		end)
+	end)
+end
+
+local function make_move(self, cell_index)
+	if not game_state.apply_move(state, cell_index) then return end
+
+	anim.play_cell(cell_index, game_state.current_player_tex(state))
+
+	local result = checker.check(state.board, state.move_count)
+	if result then
+		on_game_end(self, result)
+		return
+	end
+
+	game_state.switch_player(state)
+	gui.set_text(gui.get_node("status_text"), "Turn: " .. game_state.current_player_name(state))
+end
+
+function init(self)
+	msg.post(".", "acquire_input_focus")
+	game_state.reset(state)
+	anim.reset_visuals()
+end
+
+function on_input(self, action_id, action)
+	if action_id ~= hash("touch") or not action.pressed then
+		return false
+	end
+
+	if state.game_over then
+		if gui.pick_node(gui.get_node("btn_restart"), action.x, action.y) then
+			game_state.reset(state)
+			anim.reset_visuals()
+			return true
+		end
+		return false
+	end
+
+	for i = 1, 9 do
+		if gui.pick_node(gui.get_node("cell_" .. i), action.x, action.y) then
+			make_move(self, i)
+			return true
+		end
+	end
+
+	return false
+end

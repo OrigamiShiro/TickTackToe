@@ -1,0 +1,329 @@
+script: "/main/board.gui_script"
+fonts {
+  name: "system_font"
+  font: "/builtins/fonts/default.font"
+}
+textures {
+  name: "main"
+  texture: "/main/main.atlas"
+}
+nodes {
+  position {
+    x: 640.0
+    y: 380.0
+  }
+  type: TYPE_BOX
+  texture: "main/background"
+  id: "board_bg"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 550.0
+    y: 380.0
+    z: 0.1
+  }
+  type: TYPE_BOX
+  texture: "main/Line"
+  id: "line_v1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 730.0
+    y: 380.0
+    z: 0.1
+  }
+  type: TYPE_BOX
+  texture: "main/Line"
+  id: "line_v2"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 640.0
+    y: 470.0
+    z: 0.1
+  }
+  rotation {
+    z: 90.0
+  }
+  type: TYPE_BOX
+  texture: "main/Line"
+  id: "line_h1"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 640.0
+    y: 290.0
+    z: 0.1
+  }
+  rotation {
+    z: 90.0
+  }
+  type: TYPE_BOX
+  texture: "main/Line"
+  id: "line_h2"
+  inherit_alpha: true
+  size_mode: SIZE_MODE_AUTO
+}
+nodes {
+  position {
+    x: 460.0
+    y: 560.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_1"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 640.0
+    y: 560.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_2"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 820.0
+    y: 560.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_3"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 460.0
+    y: 380.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_4"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 640.0
+    y: 380.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_5"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 820.0
+    y: 380.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_6"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 460.0
+    y: 200.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_7"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 640.0
+    y: 200.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_8"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 820.0
+    y: 200.0
+  }
+  size {
+    x: 160.0
+    y: 160.0
+  }
+  type: TYPE_BOX
+  id: "cell_9"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 640.0
+    y: 680.0
+  }
+  size {
+    x: 300.0
+    y: 40.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  text: "Turn: X"
+  font: "system_font"
+  id: "status_text"
+  inherit_alpha: true
+  outline_alpha: 0.0
+  shadow_alpha: 0.0
+}
+nodes {
+  position {
+    x: 640.0
+    y: 50.0
+  }
+  size {
+    x: 200.0
+    y: 60.0
+  }
+  color {
+    x: 0.3
+    y: 0.6
+    z: 0.9
+  }
+  type: TYPE_BOX
+  texture: "main/btn"
+  id: "btn_restart"
+  inherit_alpha: true
+  enabled: false
+}
+nodes {
+  size {
+    x: 200.0
+    y: 60.0
+  }
+  type: TYPE_TEXT
+  text: "Restart"
+  font: "system_font"
+  id: "btn_restart_text"
+  parent: "btn_restart"
+  inherit_alpha: true
+  outline_alpha: 0.0
+  shadow_alpha: 0.0
+}
+nodes {
+  position {
+    x: 640.0
+    y: 460.0
+    z: 0.5
+  }
+  size {
+    x: 300.0
+    y: 40.0
+  }
+  color {
+    x: 0.0
+    y: 0.0
+    z: 0.0
+  }
+  type: TYPE_TEXT
+  font: "system_font"
+  id: "result_text"
+  inherit_alpha: true
+  alpha: 0.0
+  outline_alpha: 0.0
+  shadow_alpha: 0.0
+}
+nodes {
+  position {
+    x: 500.0
+    y: 380.0
+    z: 0.5
+  }
+  size {
+    x: 80.0
+    y: 80.0
+  }
+  type: TYPE_BOX
+  texture: "main/start"
+  id: "star_1"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 640.0
+    y: 380.0
+    z: 0.5
+  }
+  size {
+    x: 80.0
+    y: 80.0
+  }
+  type: TYPE_BOX
+  texture: "main/start"
+  id: "star_2"
+  inherit_alpha: true
+  alpha: 0.0
+}
+nodes {
+  position {
+    x: 780.0
+    y: 380.0
+    z: 0.5
+  }
+  size {
+    x: 80.0
+    y: 80.0
+  }
+  type: TYPE_BOX
+  texture: "main/start"
+  id: "star_3"
+  inherit_alpha: true
+  alpha: 0.0
+}
+material: "/builtins/materials/gui.material"
+adjust_reference: ADJUST_REFERENCE_PARENT

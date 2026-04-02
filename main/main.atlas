@@ -1,0 +1,25 @@
+images {
+  image: "/assets/images/background.png"
+}
+images {
+  image: "/assets/images/logo.png"
+}
+images {
+  image: "/builtins/graphics/particle_blob.png"
+}
+images {
+  image: "/assets/images/0.png"
+}
+images {
+  image: "/assets/images/Line.png"
+}
+images {
+  image: "/assets/images/X.png"
+}
+images {
+  image: "/assets/images/btn.png"
+}
+images {
+  image: "/assets/images/start.png"
+}
+extrude_borders: 2
